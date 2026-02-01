@@ -1,0 +1,113 @@
+:root {
+	--bg-body: #f8fafc;
+	--bg-card: #ffffff;
+	--primary: #2563eb;
+	--text-main: #1e293b;
+	--text-muted: #64748b;
+	--border-color: #e2e8f0;
+	--radius: 12px;
+	--shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+	--transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	font-family: 'Inter', sans-serif;
+	background-color: var(--bg-body);
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	height: 100vh;
+}
+
+.custom-select {
+	position: relative;
+	width: 100%;
+	max-width: 320px;
+}
+
+.select-button {
+	width: 100%;
+	padding: 12px 16px;
+	background: var(--bg-card);
+	border: 2px solid var(--border-color);
+	border-radius: var(--radius);
+	cursor: pointer;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	font-size: 16px;
+	color: var(--text-main);
+	transition: var(--transition);
+}
+
+.select-button:hover {
+	border-color: var(--primary);
+}
+
+.arrow {
+	transition: transform 0.3s ease;
+	display: flex;
+}
+
+.select-option {
+	position: absolute;
+	top: calc(100% + 8px);
+	left: 0;
+	width: 100%;
+	background: var(--bg-card);
+	border-radius: var(--radius);
+	box-shadow: var(--shadow);
+	list-style: none;
+	padding: 8px;
+	opacity: 0;
+	visibility: hidden;
+	transform: translateY(-10px);
+	transition: var(--transition);
+	z-index: 10;
+}
+
+.custom-select.is-open .select-option {
+	opacity: 1;
+	visibility: visible;
+	transform: translateY(0);
+}
+
+.option {
+	padding: 10px 12px;
+	border-radius: 8px;
+	cursor: pointer;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	transition: background 0.2s;
+}
+
+.option:hover {
+	background-color: #f1f5f9;
+}
+
+.check-icon {
+	color: var(--primary);
+	opacity: 0;
+	transition: var(--transition);
+}
+
+.option.is-selected .check-icon {
+	opacity: 1;
+}
+
+.option.is-selected {
+	background-color: #eff6ff;
+	color: var(--primary);
+	font-weight: 500;
+}
+
+.custom-select.is-open .arrow {
+	transform: rotate(180deg);
+}
